@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<title>Phishing Website Detection System</title>
+
+</head>
+
+
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<div class="bg-white shadow">
+
+<div class="max-w-6xl mx-auto px-4 py-4 flex justify-between">
+
+<h1 class="text-2xl font-bold text-indigo-600">
+Phishing Website Detection System
+</h1>
+
+<div>
+
+<a href="/history" class="mr-6 text-indigo-600 font-semibold">
+History
+</a>
+
+<a href="/stats" class="mr-6 text-indigo-600 font-semibold">
+Statistics
+</a>
+
+<a href="/logout" class="text-red-600 font-semibold">
+Logout
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- MAIN SECTION -->
+
+<div class="max-w-3xl mx-auto mt-12 bg-white p-8 rounded-lg shadow">
+
+<h2 class="text-2xl font-bold text-center mb-4">
+Detect Phishing Websites
+</h2>
+
+<p class="text-center text-gray-500 mb-4">
+Model Accuracy : <b>{{accuracy}}%</b>
+</p>
+
+
+<p class="text-gray-600 text-center mb-6">
+This system detects whether a website URL is phishing or legitimate using a machine learning model.
+Enter a website link below and the system will analyze it.
+</p>
+
+
+
+{% if predict %}
+
+<div class="text-center mb-4 text-lg font-semibold text-green-600">
+{{predict}}
+</div>
+
+{% endif %}
+
+
+
+<form method="POST" action="/detect" class="space-y-4">
+
+<label class="block text-gray-700 font-semibold">
+Enter Website URL
+</label>
+
+<input
+type="text"
+name="url"
+required
+placeholder="https://example.com"
+class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+/>
+
+
+<button
+type="submit"
+class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700"
+>
+Check Website
+</button>
+
+</form>
+
+</div>
+
+
+
+<!-- ABOUT -->
+
+<div class="max-w-4xl mx-auto mt-12 text-center">
+
+<h3 class="text-xl font-bold mb-2">
+About This Project
+</h3>
+
+<p class="text-gray-600">
+Phishing websites attempt to steal sensitive information such as usernames,
+passwords, and banking details by pretending to be legitimate websites.
+This project uses machine learning techniques to analyze website URLs and
+identify whether they are safe or potentially malicious.
+</p>
+
+</div>
+
+
+
+<!-- TECHNOLOGY -->
+
+<div class="max-w-4xl mx-auto mt-10 text-center">
+
+<h3 class="text-xl font-bold mb-2">
+Technologies Used
+</h3>
+
+<p class="text-gray-600">
+Python • Flask • Machine Learning • Scikit-learn • MongoDB • Tailwind CSS
+</p>
+
+</div>
+
+
+
+<!-- FOOTER -->
+
+<footer class="mt-16 bg-gray-800 text-white text-center py-4">
+Phishing Website Detection System | Machine Learning Project
+</footer>
+
+
+</body>
+</html>

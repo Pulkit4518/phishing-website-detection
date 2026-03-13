@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<title>History</title>
+
+</head>
+
+<body class="bg-gray-100">
+
+<div class="max-w-5xl mx-auto mt-10 bg-white p-6 rounded shadow">
+
+<h2 class="text-2xl font-bold text-center mb-6">
+URL Detection History
+</h2>
+
+<table class="w-full border border-gray-300">
+
+<thead>
+
+<tr class="bg-gray-200">
+
+<th class="p-3">URL</th>
+<th class="p-3">Result</th>
+<th class="p-3">Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for item in data %}
+
+<tr class="border-t text-center">
+
+<td class="p-3">{{item.url}}</td>
+
+<td class="p-3">
+
+{% if item.result == "Phishing" %}
+
+<span class="text-red-600 font-semibold">Phishing</span>
+
+{% else %}
+
+<span class="text-green-600 font-semibold">Safe</span>
+
+{% endif %}
+
+</td>
+
+<td class="p-3">{{item.date}}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+
+<div class="text-center mt-6">
+
+<a href="/detect"
+class="bg-indigo-600 text-white px-5 py-2 rounded hover:bg-indigo-700">
+
+Back to Detection
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
